@@ -1,0 +1,85 @@
+---
+import type { TeamMember } from '../lib/types';
+import SectionHead from './SectionHead.astro';
+import IconArrow from './IconArrow.astro';
+import { featuredTeamMemberTitle } from '../config/site';
+
+interface Props {
+  members: TeamMember[];
+}
+
+const { members } = Astro.props;
+const decodeEntities = (text: string) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&hellip;/g, '…')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+
+const plainText = (html: string) =>
+  decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+const lead = members.find((member) => member.title === featuredTeamMemberTitle);
+const orderedMembers = lead ? [lead, ...members.filter((member) => member !== lead)] : members;
+---
+
+<section class="section section-team" id="team" aria-labelledby="teamTitle">
+  <SectionHead
+    id="teamTitle"
+    intro="Specialists across development, design, project management and SEO — working as one team."
+  >
+    The people<br />behind the code.
+  </SectionHead>
+
+  {members.length === 0 && <p class="team-empty">Team roster unavailable.</p>}
+  <ul class:list={['team-roster', { 'is-empty': members.length === 0 }]}>
+    {
+      orderedMembers.map((member) => {
+        const isLead = member === lead;
+        const departments = member.departments.nodes;
+        const [primaryDepartment, ...otherDepartments] = departments;
+        const role = primaryDepartment?.name ?? 'Team member';
+        const bio = plainText(member.content || member.excerpt || '');
+        return (
+          <li class:list={['team-person', { 'is-lead': isLead }]}>
+            {member.featuredImage?.node && (
+              <img
+                class="team-photo"
+                src={member.featuredImage.node.sourceUrl}
+                width="200"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+            )}
+            <div class="team-body">
+              <h3>{member.title}</h3>
+              <p class="team-role">{role}</p>
+              {bio && <p class="team-bio">{bio}</p>}
+              {otherDepartments.length > 0 && (
+                <ul class="skill-tags">
+                  {otherDepartments.map((department) => (
+                    <li>{department.name}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <div class="team-foot">
+    <p class="team-foot-label">Have a project in mind?</p>
+    <a class="btn btn-ghost" href="#contact">Talk to the team <IconArrow /></a>
+  </div>
+</section>

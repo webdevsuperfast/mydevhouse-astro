@@ -1,0 +1,33 @@
+---
+import ContactForm from './ContactForm.astro';
+
+const facts = [
+  { term: 'Based in', detail: 'The Philippines' },
+  { term: 'Response time', detail: 'Quotation in 2–3 days' },
+  { term: 'Engagement', detail: 'Weekly progress reports' },
+];
+---
+
+<section class="section section-contact" id="contact" aria-labelledby="contactTitle">
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <h2 id="contactTitle" class="section-title">Let&rsquo;s Talk.</h2>
+      <p class="section-intro">
+        Thanks for dropping by. Send us information about your project so we can determine how we can
+        help you.
+      </p>
+      <dl class="contact-facts">
+        {
+          facts.map((fact) => (
+            <div>
+              <dt>{fact.term}</dt>
+              <dd>{fact.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <ContactForm />
+  </div>
+</section>

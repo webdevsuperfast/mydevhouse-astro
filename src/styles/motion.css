@@ -1,0 +1,23 @@
+/* Motion */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-title, .hero-chorus, .hero-lead, .hero-actions, .hero-record {
+  animation: rise .8s var(--ease) both;
+}
+.hero-chorus { animation-delay: .06s; }
+.hero-lead { animation-delay: .12s; }
+.hero-actions { animation-delay: .18s; }
+.hero-record { animation-delay: .1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+

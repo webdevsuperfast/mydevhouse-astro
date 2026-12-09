@@ -1,0 +1,24 @@
+---
+import { footerLinks } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <p class="footer-mark">mydevhouse<span>.</span></p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <a class="footer-top" href="#home">
+      Back to top
+      <svg viewBox="0 0 20 20" aria-hidden="true"
+        ><path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg
+      >
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; {year} MyDevHouse HQ. All rights reserved.</span>
+    <span>We Design and Develop · We Love Challenges</span>
+  </div>
+</footer>

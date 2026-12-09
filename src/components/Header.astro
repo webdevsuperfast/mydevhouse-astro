@@ -1,0 +1,40 @@
+---
+import { navLinks } from '../config/site';
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="masthead">
+    <a class="brand" href="#home" aria-label="MyDevHouse — home">
+      <img src="/assets/img/logo.svg" width="28" height="28" alt="" />
+      <span class="brand-word">mydevhouse<span class="brand-dot">.</span></span>
+    </a>
+
+    <p class="masthead-note">Independent development studio<br />Philippines · 10+ years</p>
+
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <a class="btn btn-stamp header-cta" href="#contact">
+      Start a project
+      <svg viewBox="0 0 20 20" aria-hidden="true"
+        ><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg
+      >
+    </a>
+
+    <button
+      class="nav-toggle"
+      id="navToggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="siteNav"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  import '../scripts/nav';
+</script>

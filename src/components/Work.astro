@@ -1,0 +1,94 @@
+---
+import type { PortfolioItem } from '../lib/types';
+import {
+  departmentLabels,
+  featuredPortfolioLimit,
+  featuredPortfolioTitles,
+} from '../config/site';
+import SectionHead from './SectionHead.astro';
+import WorkCard from './WorkCard.astro';
+
+interface Props {
+  items: PortfolioItem[];
+}
+
+const { items } = Astro.props;
+
+const departmentSlugs = [...new Set(items.flatMap((item) => item.departments.nodes.map((node) => node.slug)))];
+const preferredOrder = ['web-development', 'application-development', 'mobile-development'];
+const departments = departmentSlugs
+  .sort((a, b) => {
+    const ai = preferredOrder.indexOf(a);
+    const bi = preferredOrder.indexOf(b);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  })
+  .map((slug) => {
+    const node = items.flatMap((item) => item.departments.nodes).find((term) => term.slug === slug);
+    return {
+      slug,
+      label: departmentLabels[slug] ?? node?.name ?? slug,
+      count: items.filter((item) => item.departments.nodes.some((term) => term.slug === slug)).length,
+    };
+  });
+
+const byTitle = featuredPortfolioTitles
+  .map((title) => items.find((item) => item.title === title))
+  .filter((item): item is PortfolioItem => item !== undefined);
+const remainder = items.filter((item) => !byTitle.includes(item));
+const featured = [...byTitle, ...remainder].slice(0, featuredPortfolioLimit);
+const featuredIds = new Set(featured.map((item) => item.id));
+---
+
+<section class="section section-work" id="work" aria-labelledby="workTitle">
+  <SectionHead
+    id="workTitle"
+    intro="A sample of the sites and applications shipped by the team — from local businesses to international brands."
+  >
+    Selected work.
+  </SectionHead>
+
+  <div class="filter-bar" role="group" aria-label="Filter portfolio by service">
+    <div class="filter-chips">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+        All <span class="filter-count">{items.length}</span>
+      </button>
+      {
+        departments.map((department) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter={department.slug}
+            aria-pressed="false"
+          >
+            {department.label} <span class="filter-count">{department.count}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="work-controls">
+      <p class="work-status" id="workStatus" aria-live="polite">
+        Showing {featured.length} featured of {items.length} projects
+      </p>
+      <button
+        class="index-toggle"
+        id="indexToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="workGrid"
+      >
+        <span class="index-toggle-label">Open full index</span><span class="filter-count">({items.length})</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"
+          ><path d="M4 8l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg
+        >
+      </button>
+    </div>
+  </div>
+
+  <ul class="work-grid" id="workGrid">
+    {items.map((item) => <WorkCard item={item} featured={featuredIds.has(item.id)} />)}
+  </ul>
+</section>
+
+<script>
+  import '../scripts/work-filter';
+</script>

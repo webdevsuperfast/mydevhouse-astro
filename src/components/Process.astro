@@ -1,0 +1,82 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const steps = [
+  {
+    title: 'Planning',
+    body: 'Quotation within 2–3 days of the request form. Upon approval a proposal is sent; after signing, a 30% down payment is required.',
+    tag: 'Quote / 2–3 days',
+  },
+  {
+    title: 'Development',
+    body: 'Developers start on receipt of the down payment. Weekly progress reports are provided; another 30% of the original quote is due on completion.',
+    tag: 'Weekly reports',
+  },
+  {
+    title: 'QA Testing',
+    body: 'A working prototype for your feedback, bugs and minor changes, plus internal testing for critical issues before deployment.',
+    tag: 'Prototype review',
+  },
+  {
+    title: 'Deployment',
+    body: 'The remaining 40% is paid before deployment. Source code is handed over in a private versioning application (Git/SVN), with a manual.',
+    tag: 'Source handover',
+  },
+  {
+    title: 'Maintenance',
+    body: 'One month of free maintenance and support. Further issues or additional features are quoted separately.',
+    tag: '1 month free',
+  },
+];
+
+const paymentSegments = [
+  { share: 30, label: '30%', note: 'On signing' },
+  { share: 30, label: '30%', note: 'After development' },
+  { share: 40, label: '40%', note: 'Before deployment' },
+];
+---
+
+<section class="section section-process" id="process" aria-labelledby="processTitle">
+  <SectionHead
+    id="processTitle"
+    intro="A clear path with defined checkpoints: 30% down payment, 30% after development, 40% before deployment."
+  >
+    From idea to launch.
+  </SectionHead>
+
+  <ol class="process-list">
+    {
+      steps.map((step, index) => (
+        <li class="process-step">
+          <span class="process-num">{String(index + 1).padStart(2, '0')}</span>
+          <div class="process-body">
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+          <span class="process-tag">{step.tag}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="payment">
+    <div class="payment-head">
+      <p class="group-label">Payment schedule</p>
+      <span>30 / 30 / 40</span>
+    </div>
+    <div
+      class="payment-track"
+      role="img"
+      aria-label="Payment schedule: 30 percent on signing, 30 percent after development, 40 percent before deployment"
+    >
+      {
+        paymentSegments.map((segment) => (
+          <div class="payment-seg" style={`--share:${segment.share}`}>
+            <span>{segment.label}</span>
+            <small>{segment.note}</small>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

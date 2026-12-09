@@ -1,0 +1,73 @@
+---
+const endpoint = import.meta.env.PUBLIC_CONTACT_WORKER_URL ?? '';
+const action = endpoint || 'https://mydevhouse.dev/contact/';
+---
+
+<form
+  class="brief-form"
+  id="projectForm"
+  name="form"
+  method="POST"
+  action={action}
+  data-endpoint={endpoint}
+  novalidate
+>
+  <div class="form-head"><span>Project brief</span><span>HQ / Form</span></div>
+  <input type="hidden" name="form-name" value="form" />
+  <input type="hidden" name="_gotcha" value="" tabindex="-1" autocomplete="off" />
+
+  <div class="form-row">
+    <div class="field">
+      <label for="fieldName">Name</label>
+      <input id="fieldName" name="name" type="text" autocomplete="name" placeholder="Your name" required minlength="2" />
+      <small class="field-error" id="errorName" aria-live="polite"></small>
+    </div>
+    <div class="field">
+      <label for="fieldEmail">Email Address</label>
+      <input id="fieldEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+      <small class="field-error" id="errorEmail" aria-live="polite"></small>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label for="fieldService">Service you&rsquo;re interested in?</label>
+      <select id="fieldService" name="service" required>
+        <option value="">Choose a service</option>
+        <option value="application-development">Application Development</option>
+        <option value="mobile-development">Mobile Development</option>
+        <option value="web-development">Web Development</option>
+      </select>
+      <small class="field-error" id="errorService" aria-live="polite"></small>
+    </div>
+    <div class="field">
+      <label for="fieldWebsite">Website <span class="optional">(optional)</span></label>
+      <input id="fieldWebsite" name="website" type="url" placeholder="https://" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="fieldSubject">Subject</label>
+    <input id="fieldSubject" name="subject" type="text" placeholder="What is this about?" required />
+    <small class="field-error" id="errorSubject" aria-live="polite"></small>
+  </div>
+
+  <div class="field">
+    <label for="fieldMessage">Tell us more about your project</label>
+    <textarea id="fieldMessage" name="message" rows="5" placeholder="Scope, goals, timeline…" required minlength="10"></textarea>
+    <small class="field-error" id="errorMessage" aria-live="polite"></small>
+  </div>
+
+  <button class="btn btn-stamp form-submit" type="submit">
+    Send project details
+    <svg viewBox="0 0 20 20" aria-hidden="true"
+      ><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg
+    >
+  </button>
+  <p class="form-note">Submissions are handled by the MyDevHouse contact service and Contact Form 7.</p>
+  <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  import '../scripts/contact-form';
+</script>

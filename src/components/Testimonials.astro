@@ -1,0 +1,32 @@
+---
+import type { Testimonial } from '../lib/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  items: Testimonial[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="section section-testimonials section-ink" id="testimonials" aria-labelledby="testimonialsTitle">
+  <SectionHead
+    id="testimonialsTitle"
+    intro="Feedback from clients we have worked with on Upwork and beyond."
+  >
+    Kind words<br />from clients.
+  </SectionHead>
+
+  <div class="quote-grid">
+    {
+      items.map((item, index) => (
+        <blockquote class:list={['quote', { 'quote-featured': index === 0 }]}>
+          <Fragment set:html={item.content ?? ''} />
+          <footer>
+            <strong>{item.title}</strong>
+          </footer>
+        </blockquote>
+      ))
+    }
+  </div>
+</section>

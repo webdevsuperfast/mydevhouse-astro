@@ -1,0 +1,50 @@
+---
+import type { TeamMember } from '../lib/types';
+import IconArrow from './IconArrow.astro';
+
+interface Props {
+  team: TeamMember[];
+  projectCount: number;
+}
+
+const { team, projectCount } = Astro.props;
+---
+
+<section class="hero" id="home" aria-labelledby="heroTitle">
+  <div class="hero-meta">
+    <span>Studio dossier / Vol. 01</span>
+    <span>Web &amp; systems development</span>
+    <span>Philippines</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="heroTitle">We design<br />and develop<span class="hero-period">.</span></h1>
+      <p class="hero-chorus">We love challenges / We design interfaces / We bring code to life</p>
+      <p class="hero-lead">
+        We are a team of developers in the Philippines with over 10 years of experience. We know a thing
+        or two about developing websites and application software.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-stamp" href="#contact">Start a project <IconArrow /></a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+    </div>
+
+    <aside class="hero-record" aria-label="Studio at a glance">
+      <div class="record-head"><span>Record</span><span>HQ / PH</span></div>
+      <dl class="record-stats">
+        <div><dt>Years of experience</dt><dd>10+</dd></div>
+        <div><dt>Selected projects</dt><dd>{projectCount}</dd></div>
+        <div><dt>Dedicated specialists</dt><dd>{team.length}</dd></div>
+        <div><dt>Steps from idea to launch</dt><dd>5</dd></div>
+      </dl>
+      <div class="record-stamp" aria-hidden="true">
+        <span>MyDevHouse HQ</span>
+        <span>Philippines</span>
+        <span>In-house team</span>
+      </div>
+      <p class="record-note">Quotation in 2–3 days · Weekly progress reports · 1 month free maintenance</p>
+    </aside>
+  </div>
+</section>

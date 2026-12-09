@@ -1,0 +1,39 @@
+---
+import type { PortfolioItem } from '../lib/types';
+import { departmentLabels } from '../config/site';
+
+interface Props {
+  item: PortfolioItem;
+  featured: boolean;
+}
+
+const { item, featured } = Astro.props;
+const departments = item.departments.nodes;
+const categories = departments.map((department) => department.slug);
+const kind = departments[0] ? (departmentLabels[departments[0].slug] ?? departments[0].name) : 'Studio';
+const scope = departments.map((department) => department.name).join(' · ');
+---
+
+<li class:list={['work-card', { 'is-featured': featured }]} data-category={categories.join(' ') || 'uncategorized'}>
+  <figure>
+    <div class="work-media">
+      {
+        item.featuredImage?.node && (
+          <img
+            src={item.featuredImage.node.thumbnail ?? item.featuredImage.node.sourceUrl}
+            width="200"
+            height="200"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+        )
+      }
+    </div>
+    <figcaption>
+      <span class="work-name">{item.title}</span>
+      <span class="work-kind">{kind}</span>
+      {featured && scope && <span class="work-scope">{scope}</span>}
+    </figcaption>
+  </figure>
+</li>

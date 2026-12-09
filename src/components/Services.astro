@@ -1,0 +1,88 @@
+---
+import IconArrow from './IconArrow.astro';
+import SectionHead from './SectionHead.astro';
+
+const packages = [
+  {
+    kind: 'Information site',
+    title: 'Basic Information Website',
+    description: 'A solid, mobile-ready site with the essentials in place.',
+    features: [
+      'CMS-based website — WordPress',
+      '1 custom template design',
+      'Logo & banner graphic design',
+      'Mobile responsive build',
+      'On-site SEO meta integration',
+      'Social network integration',
+      'Basic website operation manual',
+    ],
+    price: '₱50,000',
+    priceUsd: '/ $600',
+  },
+  {
+    kind: 'Commerce',
+    title: 'E-Commerce Website',
+    description: 'A storefront ready to take products and payments.',
+    features: [
+      'Custom template design',
+      'WordPress WooCommerce platform',
+      'Payment integration with 1 bank merchant',
+      'Product integration for 50 items',
+      'On-site SEO meta integration',
+      'Social network integration',
+      'Final front-end polishing & go live',
+    ],
+    price: '₱80,000',
+    priceUsd: '/ $1,600',
+  },
+  {
+    kind: 'Application',
+    title: 'Customized Web Application',
+    description: 'Your operation, mapped into a purpose-built web system.',
+    features: ['Custom base system', 'Your operation to web application flow', 'Custom modules'],
+    price: '₱150,000',
+    priceUsd: '/ $3,000',
+  },
+];
+---
+
+<section class="section section-services section-ink" id="services" aria-labelledby="servicesTitle">
+  <SectionHead
+    id="servicesTitle"
+    intro="Expert web development and design, from information sites to custom applications. Prices below are the starting packages from the original service catalogue."
+  >
+    What we build.
+  </SectionHead>
+
+  <div class="package-grid">
+    {
+      packages.map((pack) => (
+        <article class="package">
+          <header class="package-head">
+            <p class="package-kind">{pack.kind}</p>
+            <h3>{pack.title}</h3>
+            <p class="package-desc">{pack.description}</p>
+          </header>
+          <ul class="package-list">
+            {pack.features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+          <p class="package-price"><span>Starts at</span> {pack.price} <em>{pack.priceUsd}</em></p>
+        </article>
+      ))
+    }
+  </div>
+
+  <article class="service-wide">
+    <div>
+      <p class="package-kind">No fixed package</p>
+      <h3>Systems Development</h3>
+    </div>
+    <p>
+      We offer platform-specific and desktop systems development services to assist you to turn a
+      solid software idea into a working applications.
+    </p>
+    <a class="text-link" href="#contact">Request a quotation <IconArrow /></a>
+  </article>
+</section>

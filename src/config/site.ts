@@ -1,0 +1,46 @@
+export const site = {
+  name: 'MyDevHouse HQ',
+  title: 'MyDevHouse HQ — Web & Systems Development',
+  description:
+    'MyDevHouse HQ — a team of developers in the Philippines with over 10 years of experience building websites and application software.',
+  url: 'https://mydevhouse.dev',
+  themeColor: '#eef0ea',
+};
+
+export const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#work', label: 'Work' },
+  { href: '#services', label: 'Services' },
+  { href: '#process', label: 'Process' },
+  { href: '#team', label: 'Team' },
+  { href: '#testimonials', label: 'Testimonials' },
+] as const;
+
+export const footerLinks = [
+  ...navLinks,
+  { href: '#contact', label: 'Contact' },
+] as const;
+
+export const departmentLabels: Record<string, string> = {
+  'web-development': 'Web',
+  'application-development': 'App',
+  'mobile-development': 'Mobile',
+};
+
+/** Team member featured above the roster; matched by WordPress title. */
+export const featuredTeamMemberTitle = 'Czar';
+
+/**
+ * Portfolio entries shown in the featured contact-sheet view.
+ * Matched against the WordPress post title; unmatched titles are ignored.
+ */
+export const featuredPortfolioTitles = [
+  'Cristina Coelho',
+  'DevAV',
+  'Kalinga Health & Wellness',
+  'Meaco UK Limited',
+  'Research Quest',
+  'Valley Outdoor Power Equipment',
+];
+
+export const featuredPortfolioLimit = 6;
