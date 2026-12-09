@@ -8,6 +8,7 @@ if (form && statusEl) {
     service: (value) => (value ? '' : 'Choose a service.'),
     subject: (value) => (value.trim() ? '' : 'Add a subject.'),
     message: (value) => (value.trim().length >= 10 ? '' : 'Tell us a little more (at least 10 characters).'),
+    website: (value) => (value.trim() ? '' : 'Enter your website.'),
   };
   const fields = Object.keys(rules).map((name) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement);
   const submit = form.querySelector<HTMLButtonElement>('.form-submit');
@@ -38,7 +39,11 @@ if (form && statusEl) {
       return;
     }
 
-    if (!endpoint) return;
+    if (!endpoint) {
+      event.preventDefault();
+      statusEl.textContent = 'The contact service is not configured. Please try again later.';
+      return;
+    }
     event.preventDefault();
     submit?.setAttribute('disabled', 'true');
     statusEl.textContent = 'Sending your project details…';

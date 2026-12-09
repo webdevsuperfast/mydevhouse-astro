@@ -1,6 +1,5 @@
 ---
 const endpoint = import.meta.env.PUBLIC_CONTACT_WORKER_URL ?? '';
-const action = endpoint || 'https://mydevhouse.dev/contact/';
 ---
 
 <form
@@ -8,7 +7,7 @@ const action = endpoint || 'https://mydevhouse.dev/contact/';
   id="projectForm"
   name="form"
   method="POST"
-  action={action}
+  action={endpoint || undefined}
   data-endpoint={endpoint}
   novalidate
 >
@@ -41,8 +40,9 @@ const action = endpoint || 'https://mydevhouse.dev/contact/';
       <small class="field-error" id="errorService" aria-live="polite"></small>
     </div>
     <div class="field">
-      <label for="fieldWebsite">Website <span class="optional">(optional)</span></label>
-      <input id="fieldWebsite" name="website" type="url" placeholder="https://" />
+      <label for="fieldWebsite">Website</label>
+      <input id="fieldWebsite" name="website" type="url" placeholder="https://" required />
+      <small class="field-error" id="errorWebsite" aria-live="polite"></small>
     </div>
   </div>
 

@@ -8,6 +8,12 @@ interface Env {
 
 const MAX_BODY_BYTES = 20_000;
 
+const SERVICE_LABELS: Record<string, string> = {
+  'application-development': 'Application Development',
+  'mobile-development': 'Mobile Development',
+  'web-development': 'Web Development',
+};
+
 const json = (body: unknown, status: number, extraHeaders: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
@@ -81,11 +87,20 @@ export default {
 
     const name = value('name');
     const email = value('email');
+    const service = value('service');
+    const website = value('website');
     const subject = value('subject');
     const message = value('message');
-    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || message.length < 10) {
+    if (
+      name.length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !service ||
+      !website ||
+      !subject ||
+      message.length < 10
+    ) {
       return json(
-        { ok: false, message: 'Check the required fields: name, email, subject and message.' },
+        { ok: false, message: 'Check the required fields: name, email, service, website, subject and message.' },
         422,
         cors,
       );
@@ -100,9 +115,10 @@ export default {
     formData.set('_wpcf7_container_post', '0');
     formData.set('_wpcf7_is_ajax_call', '1');
     formData.set('name', name);
+    formData.set('fname', name);
     formData.set('email', email);
-    formData.set('service', value('service'));
-    formData.set('website', value('website'));
+    formData.set('service', SERVICE_LABELS[service] ?? service);
+    formData.set('website', website);
     formData.set('subject', subject);
     formData.set('message', message);
 
