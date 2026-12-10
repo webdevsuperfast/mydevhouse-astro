@@ -5,9 +5,10 @@ import { departmentLabels } from '../config/site';
 interface Props {
   item: PortfolioItem;
   featured: boolean;
+  href?: string;
 }
 
-const { item, featured } = Astro.props;
+const { item, featured, href } = Astro.props;
 const departments = item.departments.nodes;
 const categories = departments.map((department) => department.slug);
 const kind = departments[0] ? (departmentLabels[departments[0].slug] ?? departments[0].name) : 'Studio';
@@ -25,13 +26,13 @@ const scope = departments.map((department) => department.name).join(' · ');
             height="200"
             loading="lazy"
             decoding="async"
-            alt=""
+            alt={`${item.title} website screenshot`}
           />
         )
       }
     </div>
     <figcaption>
-      <span class="work-name">{item.title}</span>
+      {href ? <a class="work-name" href={href}>{item.title}</a> : <span class="work-name">{item.title}</span>}
       <span class="work-kind">{kind}</span>
       {featured && scope && <span class="work-scope">{scope}</span>}
     </figcaption>

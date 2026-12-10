@@ -23,6 +23,7 @@ export interface PortfolioItem {
   title: string;
   slug: string;
   date: string;
+  content: string | null;
   featuredImage: WPImage | null;
   departments: WPTermConnection;
 }

@@ -9,6 +9,7 @@ const PORTFOLIO_QUERY = /* GraphQL */ `
         title
         slug
         date
+        content
         featuredImage {
           node {
             sourceUrl

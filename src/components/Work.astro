@@ -5,6 +5,7 @@ import {
   featuredPortfolioLimit,
   featuredPortfolioTitles,
 } from '../config/site';
+import { caseStudyHref } from '../lib/text';
 import SectionHead from './SectionHead.astro';
 import WorkCard from './WorkCard.astro';
 
@@ -85,7 +86,7 @@ const featuredIds = new Set(featured.map((item) => item.id));
   </div>
 
   <ul class="work-grid" id="workGrid">
-    {items.map((item) => <WorkCard item={item} featured={featuredIds.has(item.id)} />)}
+    {items.map((item) => <WorkCard item={item} featured={featuredIds.has(item.id)} href={caseStudyHref(item)} />)}
   </ul>
 </section>
 

@@ -19,7 +19,7 @@ const [portfolio, team, testimonials] = await Promise.all([
 ]);
 ---
 
-<BaseLayout>
+<BaseLayout services>
   <Hero team={team} projectCount={portfolio.length} />
   <About />
   <Work items={portfolio} />
