@@ -1,0 +1,20 @@
+# MyDevHouse HQ
+
+> MyDevHouse HQ is an independent web and systems development studio in the Philippines with 10+ years of experience building WordPress sites, e-commerce stores and custom web applications.
+
+## Pages
+
+- [Home](https://mydevhouse.dev/): Studio overview, selected work, services, process, team and client testimonials.
+- [Web development in the Philippines](https://mydevhouse.dev/web-development-philippines/): Packages and FAQ for information sites, e-commerce and custom systems.
+- [Custom web application development](https://mydevhouse.dev/custom-web-application-development/): What a custom build includes, process and FAQ.
+
+## Facts
+
+- In-house team of eight specialists; 22 projects on the record.
+- Starting packages: Basic Information Website ₱50,000 / $600; E-Commerce Website ₱80,000 / $1,600; Customized Web Application ₱150,000 / $3,000.
+- Payment schedule: 30% on signing, 30% after development, 40% before deployment.
+- Source code is handed over in a private Git or SVN repository at deployment.
+
+## Contact
+
+- Project brief form: https://mydevhouse.dev/#contact
