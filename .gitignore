@@ -50,3 +50,5 @@ worker/.wrangler/
 .omp/
 node_modules/
 .codex/
+.claude/
+agent/
