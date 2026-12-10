@@ -40,10 +40,6 @@ dist/
 .env.*
 !.env.example
 
-# Cloudflare Wrangler
-.wrangler/
-worker/.wrangler/
-
 # Unwanted
 .agents/
 .impeccable/
