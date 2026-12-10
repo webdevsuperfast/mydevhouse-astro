@@ -20,6 +20,7 @@ Cloudflare Worker that accepts the project brief and forwards it to Contact Form
 | `CF7_FORM_ID` | CF7 form ID used in the REST path, currently `15` |
 | `CF7_FORM_NUMERIC_ID` | Numeric CF7 form post ID, used for the REST path when set |
 | `CF7_VERSION` | `_wpcf7_version` sent to CF7 |
+| `CF7_UNIT_TAG` | `_wpcf7_unit_tag` expected by the Contact Form 7 form, currently `c47674a` |
 | `ALLOWED_ORIGINS` | Comma-separated CORS/Origin allowlist |
 
 Contact Form 7's REST route is registered as `contact-forms/(?P<id>\d+)/feedback`, so the

@@ -5,6 +5,7 @@ interface Env {
   CF7_VERSION?: string;
   CF7_SHARED_SECRET?: string;
   ALLOWED_ORIGINS?: string;
+  CF7_UNIT_TAG: string;
 }
 
 const MAX_BODY_BYTES = 20_000;
@@ -112,7 +113,7 @@ export default {
     formData.set('_wpcf7', formId);
     formData.set('_wpcf7_version', env.CF7_VERSION ?? '6.0');
     formData.set('_wpcf7_locale', 'en_US');
-    formData.set('_wpcf7_unit_tag', `wpcf7-f${formId}-p1-o1`);
+    formData.set('_wpcf7_unit_tag', env.CF7_UNIT_TAG);
     formData.set('_wpcf7_container_post', '0');
     formData.set('_wpcf7_is_ajax_call', '1');
     formData.set('name', name);
