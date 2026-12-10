@@ -21,7 +21,7 @@ const scope = departments.map((department) => department.name).join(' · ');
       {
         item.featuredImage?.node && (
           <img
-            src={item.featuredImage.node.thumbnail ?? item.featuredImage.node.sourceUrl}
+            src={item.featuredImage.node.sourceUrl}
             width="200"
             height="200"
             loading="lazy"

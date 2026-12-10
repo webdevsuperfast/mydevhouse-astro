@@ -14,7 +14,6 @@ const PORTFOLIO_QUERY = /* GraphQL */ `
           node {
             sourceUrl
             altText
-            thumbnail: sourceUrl(size:PORTFOLIO_THUMBNAIL)
             mediaDetails {
               width
               height

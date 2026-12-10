@@ -1,7 +1,6 @@
 export interface WPImageNode {
   sourceUrl: string;
   altText: string | null;
-  thumbnail?: string | null;
   mediaDetails?: { width: number; height: number } | null;
 }
 
