@@ -23,7 +23,7 @@ contact-form.ts ──JSON──▶ Cloudflare Worker ──▶ Contact Form 7
 ```
 
 - One route: `src/pages/index.astro` fetches all three data sets with `Promise.all` and composes the sections inside `src/layouts/BaseLayout.astro`.
-- `src/lib/wordpress.ts` posts GraphQL queries to `WP_GRAPHQL_URL` (default `https://cdn.mydevhouse.dev/graphql`) with 4 attempts and linear backoff (2000 ms × attempt). It throws on non-JSON responses, GraphQL errors, or missing `data`.
+- `src/lib/wordpress.ts` posts GraphQL queries to `WP_GRAPHQL_URL` (default `https://cdn.mydevhouse.dev/graphql`) with 4 attempts and linear backoff (2000 ms × attempt). It throws on non-JSON responses, GraphQL errors, or missing `data`. When `WP_GRAPHQL_USERNAME` and `WP_GRAPHQL_APP_PASSWORD` are set it sends HTTP Basic auth (WordPress Application Password); authentication errors are not retried.
 - All WordPress access is at **build time**; there is no runtime WordPress dependency and no client-side data fetching.
 - `src/components/*.astro` render each section. `Work.astro`/`WorkCard.astro` handle the portfolio filter and index toggle; `Team.astro` and `Testimonials.astro` render the WordPress collections.
 - `src/scripts/*.ts` are plain TypeScript modules imported inside component `<script>` tags and bundled by Astro (currently inlined into `dist/index.html`): mobile nav, portfolio filtering, contact-form validation/submission. No framework, no `client:*` hydration.
@@ -67,7 +67,7 @@ Requires Node (developed on v26) and npm. No engines field pins the version.
 
 ```bash
 npm install
-cp .env.example .env        # WP_GRAPHQL_URL, PUBLIC_CONTACT_WORKER_URL
+cp .env.example .env        # WP_GRAPHQL_URL, PUBLIC_CONTACT_WORKER_URL (+ optional WPGraphQL auth)
 npm run dev                # Astro dev server, http://localhost:4321
 npm run check              # astro check (TypeScript + Astro diagnostics)
 npm run build              # astro check && astro build → dist/ (fetches WordPress)
@@ -120,7 +120,7 @@ npm run worker:deploy      # wrangler deploy --config worker/wrangler.toml
 - `src/styles/global.css`, `src/styles/tokens.css`, `src/styles/responsive.css` — style entry, tokens, breakpoints.
 - `src/scripts/{nav,work-filter,contact-form}.ts` — all client behavior.
 - `worker/src/index.ts`, `worker/wrangler.toml`, `worker/README.md` — contact endpoint and configuration.
-- `.env.example` / `.env` (gitignored) — `WP_GRAPHQL_URL`, `PUBLIC_CONTACT_WORKER_URL`.
+- `.env.example` / `.env` (gitignored) — `WP_GRAPHQL_URL`, `WP_GRAPHQL_USERNAME`, `WP_GRAPHQL_APP_PASSWORD`, `PUBLIC_CONTACT_WORKER_URL`.
 - `DESIGN.md` / `PRODUCT.md` / `AGENTS.md`.
 - `README.md` — project overview, setup, commands, structure, deployment.
 
@@ -132,7 +132,7 @@ npm run worker:deploy      # wrangler deploy --config worker/wrangler.toml
 - Cloudflare Worker deployed with Wrangler (`worker/wrangler.toml`: `mydevhouse-contact`, compatibility date `2026-12-09`, observability on).
 - Optional Worker secret `CF7_SHARED_SECRET` is sent to Contact Form 7 as `X-MDH-Contact-Token`, for CDN/WAF allow rules.
 - External resources: Google Fonts (Archivo, IBM Plex Mono) and the WordPress origin.
-- Environment: `WP_GRAPHQL_URL` is build-time/server-side; `PUBLIC_CONTACT_WORKER_URL` is exposed to the client. When it is empty, the form shows an inline error instead of submitting; there is no native fallback.
+- Environment: `WP_GRAPHQL_URL`, `WP_GRAPHQL_USERNAME` and `WP_GRAPHQL_APP_PASSWORD` are build-time/server-side; `PUBLIC_CONTACT_WORKER_URL` is exposed to the client. When it is empty, the form shows an inline error instead of submitting; there is no native fallback.
 
 ## Testing & QA
 

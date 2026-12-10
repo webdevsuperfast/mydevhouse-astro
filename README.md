@@ -26,9 +26,11 @@ The dev server runs at http://localhost:4321.
 | Variable | Scope | Purpose |
 |---|---|---|
 | `WP_GRAPHQL_URL` | Build time / server | WordPress GraphQL endpoint. Defaults to `https://cdn.mydevhouse.dev/graphql`. |
+| `WP_GRAPHQL_USERNAME` | Build time / server | Optional WordPress username for an Application Password. |
+| `WP_GRAPHQL_APP_PASSWORD` | Build time / server | Optional Application Password, sent as HTTP Basic auth to WPGraphQL. |
 | `PUBLIC_CONTACT_WORKER_URL` | Client (public) | Contact Worker URL, e.g. `http://localhost:8787`. Required for form submissions; when empty the form shows an inline error. |
 
-`.env` is gitignored; `.env.example` documents both variables.
+`.env` is gitignored; `.env.example` documents these variables.
 
 ## Commands
 
