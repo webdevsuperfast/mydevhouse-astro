@@ -1,0 +1,112 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  canonical: string;
+  title: string;
+  description: string;
+  services?: boolean;
+}
+
+const { canonical, title, description, services = false } = Astro.props;
+const path = new URL(canonical).pathname;
+const organizationId = `${site.url}/#organization`;
+const websiteId = `${site.url}/#website`;
+const pageName = title.split(' | ')[0];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: site.name,
+    url: `${site.url}/`,
+    logo: `${site.url}/assets/img/logo.svg`,
+    description: site.description,
+    address: { '@type': 'PostalAddress', addressCountry: 'PH' },
+    areaServed: { '@type': 'Country', name: 'Philippines' },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      url: `${site.url}/#contact`,
+    },
+    knowsAbout: [
+      'Web development',
+      'WordPress',
+      'E-commerce',
+      'Custom web applications',
+      'Systems development',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${site.url}/`,
+    name: site.name,
+    description: site.description,
+    inLanguage: 'en',
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': organizationId },
+  },
+];
+
+if (path !== '/') {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: pageName, item: canonical },
+    ],
+  });
+}
+
+if (services) {
+  graph.push({
+    '@type': 'Service',
+    '@id': `${site.url}/#services`,
+    serviceType: 'Web and systems development',
+    provider: { '@id': organizationId },
+    areaServed: { '@type': 'Country', name: 'Philippines' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Development packages',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          name: 'Basic Information Website',
+          price: '50000',
+          priceCurrency: 'PHP',
+          url: `${site.url}/web-development-philippines/`,
+        },
+        {
+          '@type': 'Offer',
+          name: 'E-Commerce Website',
+          price: '80000',
+          priceCurrency: 'PHP',
+          url: `${site.url}/web-development-philippines/`,
+        },
+        {
+          '@type': 'Offer',
+          name: 'Customized Web Application',
+          price: '150000',
+          priceCurrency: 'PHP',
+          url: `${site.url}/custom-web-application-development/`,
+        },
+      ],
+    },
+  });
+}
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<script type="application/ld+json" is:inline set:html={json}></script>
