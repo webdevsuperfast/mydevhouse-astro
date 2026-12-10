@@ -1,0 +1,32 @@
+/* Case study */
+
+.case-study .group-label { margin-bottom: 18px; }
+.case-study .group-label a { text-decoration: underline; text-underline-offset: 3px; }
+.case-study .section-title { max-width: 20ch; }
+
+.case-study-media {
+  display: block; width: 100%; max-width: 720px; height: auto;
+  margin: clamp(20px, 3vw, 36px) 0;
+  border: 1px solid var(--rule); background: var(--paper-deep);
+}
+
+.case-study-body {
+  max-width: 68ch; font-size: 1.05rem; line-height: 1.6;
+  color: var(--ink-soft);
+}
+.case-study-body > * + * { margin-top: 1em; }
+.case-study-body h2, .case-study-body h3 {
+  font-family: var(--display); font-weight: 800; font-stretch: 112%;
+  line-height: 1.1; letter-spacing: -.02em; color: var(--ink);
+}
+.case-study-body h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.case-study-body h3 { font-size: 1.15rem; }
+.case-study-body a { text-decoration: underline; text-underline-offset: 3px; }
+.case-study-body img { max-width: 100%; height: auto; }
+.case-study-body ul, .case-study-body ol { padding-left: 1.4em; }
+
+.case-study-foot {
+  display: flex; flex-wrap: wrap; gap: 10px 24px;
+  margin-top: clamp(28px, 4vw, 44px); padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}

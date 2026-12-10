@@ -1,0 +1,57 @@
+---
+import type { PortfolioItem } from '../../lib/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IconArrow from '../../components/IconArrow.astro';
+import { getPortfolio } from '../../lib/queries/portfolio';
+import { departmentLabels } from '../../config/site';
+import { caseStudyHref, stripHtml } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const items = await getPortfolio();
+  return items
+    .filter((item) => caseStudyHref(item))
+    .map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: PortfolioItem;
+}
+
+const { item } = Astro.props;
+const departments = item.departments.nodes;
+const kind = departments[0] ? (departmentLabels[departments[0].slug] ?? departments[0].name) : 'Studio';
+const plain = stripHtml(item.content ?? '');
+const description = plain.length > 155 ? `${plain.slice(0, 152).replace(/\s+\S*$/, '')}…` : plain;
+const image = item.featuredImage?.node;
+---
+
+<BaseLayout title={`${item.title} | MyDevHouse HQ`} description={description} image={image?.sourceUrl}>
+  <article class="section case-study">
+    <p class="group-label"><a href="/#work">Work index</a> / {kind}</p>
+    <h1 class="section-title">{item.title}<span class="hero-period">.</span></h1>
+
+    {
+      image && (
+        <img
+          class="case-study-media"
+          src={image.sourceUrl}
+          width={image.mediaDetails?.width ?? 400}
+          height={image.mediaDetails?.height ?? 400}
+          loading="eager"
+          decoding="async"
+          alt={`${item.title} website screenshot`}
+        />
+      )
+    }
+
+    <div class="case-study-body">
+      <Fragment set:html={item.content} />
+    </div>
+
+    <footer class="case-study-foot">
+      <a class="text-link" href="/#contact">Start a project <IconArrow /></a>
+      <a class="text-link" href="/web-development-philippines/">Web development in the Philippines <IconArrow /></a>
+      <a class="text-link" href="/custom-web-application-development/">Custom web applications <IconArrow /></a>
+    </footer>
+  </article>
+</BaseLayout>
