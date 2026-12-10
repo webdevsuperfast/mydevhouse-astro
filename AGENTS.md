@@ -130,6 +130,7 @@ npm run worker:deploy      # wrangler deploy --config worker/wrangler.toml
 - Astro 7 with `output: 'static'`, `site: 'https://mydevhouse.dev'`, `trailingSlash: 'ignore'` (`astro.config.mjs`). Dev dependencies: `@astrojs/check`, `typescript`, `wrangler`.
 - No UI framework, no CSS preprocessor, no client data library. Client JS is plain TypeScript bundled by Astro.
 - Cloudflare Worker deployed with Wrangler (`worker/wrangler.toml`: `mydevhouse-contact`, compatibility date `2026-12-09`, observability on).
+- Optional Worker secret `CF7_SHARED_SECRET` is sent to Contact Form 7 as `X-MDH-Contact-Token`, for CDN/WAF allow rules.
 - External resources: Google Fonts (Archivo, IBM Plex Mono) and the WordPress origin.
 - Environment: `WP_GRAPHQL_URL` is build-time/server-side; `PUBLIC_CONTACT_WORKER_URL` is exposed to the client. When it is empty, the form shows an inline error instead of submitting; there is no native fallback.
 

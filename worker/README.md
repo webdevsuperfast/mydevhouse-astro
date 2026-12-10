@@ -17,14 +17,27 @@ Cloudflare Worker that accepts the project brief and forwards it to Contact Form
 | Variable | Meaning |
 |---|---|
 | `CF7_BASE_URL` | WordPress origin, `https://cdn.mydevhouse.dev` |
-| `CF7_FORM_ID` | Form reference supplied by the client, `c47674a` |
+| `CF7_FORM_ID` | CF7 form ID used in the REST path, currently `15` |
 | `CF7_FORM_NUMERIC_ID` | Numeric CF7 form post ID, used for the REST path when set |
 | `CF7_VERSION` | `_wpcf7_version` sent to CF7 |
 | `ALLOWED_ORIGINS` | Comma-separated CORS/Origin allowlist |
 
 Contact Form 7's REST route is registered as `contact-forms/(?P<id>\d+)/feedback`, so the
-path needs a numeric form ID. `c47674a` is kept as the configured form reference; set
-`CF7_FORM_NUMERIC_ID` to the numeric post ID if the endpoint returns 404.
+path needs a numeric form ID. `CF7_FORM_ID` is currently `15`; set `CF7_FORM_NUMERIC_ID`
+to override it if the form changes or the endpoint returns 404.
+
+## WAF allowlist header
+
+If the WordPress CDN blocks Worker requests, set a shared secret:
+
+```bash
+npx wrangler secret put CF7_SHARED_SECRET --config worker/wrangler.toml
+```
+
+The Worker then sends `X-MDH-Contact-Token: <secret>` on the Contact Form 7 request. Add an
+allow or skip rule in the CDN/WAF for
+`POST /wp-json/contact-form-7/v1/contact-forms/<formId>/feedback` matching that header.
+Keep the secret out of `wrangler.toml` and source control.
 
 ## Commands
 
