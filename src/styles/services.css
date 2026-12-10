@@ -55,3 +55,10 @@
 .service-wide p { max-width: 68ch; font-size: 13px; line-height: 1.55; color: var(--ash-on-ink); }
 .service-wide .text-link { margin-top: 0; white-space: nowrap; }
 
+.service-index {
+  display: flex; flex-wrap: wrap; gap: 12px 28px;
+  margin-top: clamp(20px, 3vw, 28px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid rgba(241, 237, 227, .35);
+}
+.service-index .text-link { margin-top: 0; }

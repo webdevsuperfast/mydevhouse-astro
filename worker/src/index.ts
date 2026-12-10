@@ -3,6 +3,7 @@ interface Env {
   CF7_FORM_ID: string;
   CF7_FORM_NUMERIC_ID?: string;
   CF7_VERSION?: string;
+  CF7_SHARED_SECRET?: string;
   ALLOWED_ORIGINS?: string;
 }
 
@@ -125,7 +126,13 @@ export default {
     try {
       const response = await fetch(
         `${env.CF7_BASE_URL.replace(/\/$/, '')}/wp-json/contact-form-7/v1/contact-forms/${formId}/feedback`,
-        { method: 'POST', body: formData },
+        {
+          method: 'POST',
+          body: formData,
+          headers: env.CF7_SHARED_SECRET
+            ? { 'X-MDH-Contact-Token': env.CF7_SHARED_SECRET }
+            : {},
+        },
       );
       const result = (await response.json().catch(() => ({}))) as {
         status?: string;
