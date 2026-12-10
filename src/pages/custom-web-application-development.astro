@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import IconArrow from '../components/IconArrow.astro';
+import Process from '../components/Process.astro';
+
+const title = 'Custom Web Application Development | MyDevHouse HQ';
+const description =
+  'Custom web applications for businesses in the Philippines and internationally: purpose-built systems, custom modules, QA and support. Starting at ₱150,000 / $3,000.';
+
+const capabilities = [
+  {
+    title: 'Custom base system',
+    description: 'The core application, built for your process instead of a template you adapt.',
+  },
+  {
+    title: 'Your operation to web flow',
+    description:
+      'We map the steps, documents and roles you use today onto screens your team can work in.',
+  },
+  {
+    title: 'Custom modules',
+    description: 'The features a standard tool misses, built to fit one at a time.',
+  },
+  {
+    title: 'QA & testing',
+    description:
+      'A working prototype for your feedback, bug reports and minor changes, plus internal testing before deployment.',
+  },
+  {
+    title: 'Source handover',
+    description: 'Code delivered in a private Git or SVN repository with a manual.',
+  },
+  {
+    title: 'Maintenance & support',
+    description: 'One month free after launch; anything beyond that is quoted separately.',
+  },
+];
+
+const examples = ['DevAV', 'Sunrise POS 1', 'DevAV Products'];
+
+const faqs = [
+  {
+    question: 'What is a custom web application?',
+    answer:
+      'Software you use in a browser, built around how your business runs rather than adapted from a template. It can replace a spreadsheet, a paper trail or a set of disconnected tools.',
+  },
+  {
+    question: 'How much does it cost?',
+    answer:
+      'The Customized Web Application package starts at ₱150,000 / $3,000. The final quote depends on the modules you need; the quotation is free and takes 2–3 days after you send the request form.',
+  },
+  {
+    question: 'How do payments work?',
+    answer: '30% on signing, 30% after development, 40% before deployment.',
+  },
+  {
+    question: 'Where does the source code go?',
+    answer:
+      'It is handed over in a private versioning application (Git or SVN), with a manual, at deployment.',
+  },
+  {
+    question: 'What happens after launch?',
+    answer:
+      'One month of free maintenance and support. Further issues or new features are quoted separately.',
+  },
+  {
+    question: 'Can you build a desktop system instead?',
+    answer:
+      'Yes. Systems Development covers platform-specific and desktop systems; it has no fixed package, so it is quoted from the scope.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-meta">
+      <span>Service dossier / Custom applications</span>
+      <span>Your operation to web flow</span>
+      <span>Philippines</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="section-title" id="pageTitle">
+          Your operation, mapped into a web system<span class="hero-period">.</span>
+        </h1>
+        <p class="hero-chorus">Custom base system / Custom modules / Weekly reports</p>
+        <p class="hero-lead">
+          We build purpose-built web applications for businesses in the Philippines and
+          internationally: the screens, roles and steps your team actually works in. The starting
+          package is ₱150,000 / $3,000, quoted in 2–3 days.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-stamp" href="/#contact">Request a quotation <IconArrow /></a>
+          <a class="btn btn-ghost" href="/#work">See the work</a>
+        </div>
+      </div>
+
+      <aside class="hero-record" aria-label="Package at a glance">
+        <div class="record-head"><span>Package</span><span>HQ / PH</span></div>
+        <dl class="record-stats">
+          <div><dt>Starting at</dt><dd>₱150,000</dd></div>
+          <div><dt>Quotation</dt><dd>2–3 days</dd></div>
+          <div><dt>Payment</dt><dd>30/30/40</dd></div>
+          <div><dt>Free support</dt><dd>1 month</dd></div>
+        </dl>
+        <div class="record-stamp" aria-hidden="true">
+          <span>MyDevHouse HQ</span>
+          <span>Philippines</span>
+          <span>In-house team</span>
+        </div>
+        <p class="record-note">
+          $3,000 is the same starting package in USD · Prices are starting packages, not final
+          quotes
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buildTitle">
+    <SectionHead
+      id="buildTitle"
+      intro="One service, fitted to your process: a base system, the modules your operation needs, and the QA and support that come with every build."
+    >
+      What a custom build includes.
+    </SectionHead>
+
+    <ol class="capability-list">
+      {
+        capabilities.map((item, index) => (
+          <li>
+            <span class="cap-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <Process />
+
+  <section class="section" aria-labelledby="examplesTitle">
+    <SectionHead
+      id="examplesTitle"
+      intro="22 projects are on the record, from information sites to applications. Three of them:"
+    >
+      A few systems we built.
+    </SectionHead>
+
+    <ul class="example-list">
+      {
+        examples.map((name, index) => (
+          <li>
+            {name}
+            <span>{String(index + 1).padStart(2, '0')}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a class="text-link" href="/#work">Full project index <IconArrow /></a>
+  </section>
+
+  <section class="section" aria-labelledby="faqTitle">
+    <SectionHead
+      id="faqTitle"
+      intro="Short answers to what people ask before a custom build. Anything else goes to the request form."
+    >
+      Questions, on the record.
+    </SectionHead>
+
+    <div class="faq-list">
+      {
+        faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-ink" aria-labelledby="ctaTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="ctaTitle">Have an operation worth mapping?</h2>
+      <div>
+        <p class="section-intro">
+          Bring the spreadsheets, the forms and the way the work runs today. We quote in 2–3 days
+          and build a working prototype for your review.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="/#contact">Start a project <IconArrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

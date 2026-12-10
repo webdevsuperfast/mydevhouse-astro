@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import IconArrow from '../components/IconArrow.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+
+const title = 'Web Development in the Philippines | MyDevHouse HQ';
+const description =
+  'Web development in the Philippines: WordPress websites, e-commerce and custom web applications from MyDevHouse HQ. Packages start at ₱50,000 / $600.';
+
+const strengths = [
+  {
+    title: 'In-house team',
+    description: 'Eight dedicated specialists in the Philippines, not an agency\u2019s subcontractors.',
+  },
+  {
+    title: '10+ years',
+    description: 'Over a decade building websites and application software.',
+  },
+  {
+    title: 'Peso and dollar quotes',
+    description:
+      'Every package is published in ₱ with its USD equivalent, for local and international clients.',
+  },
+  {
+    title: 'Weekly progress',
+    description:
+      'Reports while we build, and a working prototype for your review before deployment.',
+  },
+  {
+    title: 'Clear payment',
+    description: '30% on signing, 30% after development, 40% before deployment.',
+  },
+  {
+    title: 'Source handover',
+    description:
+      'Code in a private Git or SVN repository with a manual, plus one month of free maintenance.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How much does a website cost in the Philippines?',
+    answer:
+      'Starting packages are ₱50,000 / $600 for an information website, ₱80,000 / $1,600 for an e-commerce store and ₱150,000 / $3,000 for a customized web application. The final quote depends on scope; the quotation is free and takes 2–3 days.',
+  },
+  {
+    question: 'Do you work with clients outside the Philippines?',
+    answer:
+      'Yes. We serve local and international clients, and prices are quoted in pesos with the dollar equivalent.',
+  },
+  {
+    question: 'Do you build WordPress websites?',
+    answer:
+      'Yes. The information-site package is a WordPress CMS site with a custom template, and the e-commerce package uses WordPress WooCommerce with payment integration.',
+  },
+  {
+    question: 'What is included in a package?',
+    answer:
+      'Inclusions are listed with each package above: template design, responsive build, on-site SEO meta integration, social network integration and more. Prices are starting packages, not final quotes.',
+  },
+  {
+    question: 'How do payments work?',
+    answer: '30% on signing, 30% after development and 40% before deployment.',
+  },
+  {
+    question: 'What happens after launch?',
+    answer:
+      'One month of free maintenance and support. The source code is handed over in a private Git or SVN repository with a manual; further issues or new features are quoted separately.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-meta">
+      <span>Service dossier / Web development</span>
+      <span>Local &amp; international clients</span>
+      <span>Philippines</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="section-title" id="pageTitle">
+          Web development in the Philippines<span class="hero-period">.</span>
+        </h1>
+        <p class="hero-chorus">WordPress &amp; CMS / E-commerce / Custom systems</p>
+        <p class="hero-lead">
+          We are a web development team based in the Philippines with over 10 years of experience,
+          building information sites, online stores and custom web applications for clients here and
+          internationally. Packages start at ₱50,000 / $600.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-stamp" href="/#contact">Request a quotation <IconArrow /></a>
+          <a class="btn btn-ghost" href="/#work">See the work</a>
+        </div>
+      </div>
+
+      <aside class="hero-record" aria-label="Studio at a glance">
+        <div class="record-head"><span>Record</span><span>HQ / PH</span></div>
+        <dl class="record-stats">
+          <div><dt>Starting at</dt><dd>₱50,000</dd></div>
+          <div><dt>Experience</dt><dd>10+ years</dd></div>
+          <div><dt>Specialists</dt><dd>8</dd></div>
+          <div><dt>Quotation</dt><dd>2–3 days</dd></div>
+        </dl>
+        <div class="record-stamp" aria-hidden="true">
+          <span>MyDevHouse HQ</span>
+          <span>Philippines</span>
+          <span>In-house team</span>
+        </div>
+        <p class="record-note">
+          $600 is the same starting package in USD · Prices are starting packages, not final quotes
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="strengthsTitle">
+    <SectionHead
+      id="strengthsTitle"
+      intro="One in-house studio, published prices and a process you can follow from the first quote."
+    >
+      Why a Philippine team.
+    </SectionHead>
+
+    <ol class="capability-list">
+      {
+        strengths.map((item, index) => (
+          <li>
+            <span class="cap-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <Services />
+
+  <Process />
+
+  <section class="section" aria-labelledby="faqTitle">
+    <SectionHead
+      id="faqTitle"
+      intro="Short answers to what people ask before a build. Anything else goes to the request form."
+    >
+      Questions, on the record.
+    </SectionHead>
+
+    <div class="faq-list">
+      {
+        faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-ink" aria-labelledby="ctaTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="ctaTitle">Have a site to build?</h2>
+      <div>
+        <p class="section-intro">
+          Tell us what the business does and what the site needs to do. We quote in 2–3 days, and
+          packages in pesos come with the dollar equivalent.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="/#contact">Start a project <IconArrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
