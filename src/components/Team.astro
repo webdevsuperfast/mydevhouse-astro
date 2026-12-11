@@ -26,8 +26,9 @@ const decodeEntities = (text: string) =>
 const plainText = (html: string) =>
   decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-const lead = members.find((member) => member.title === featuredTeamMemberTitle);
-const orderedMembers = lead ? [lead, ...members.filter((member) => member !== lead)] : members;
+const lead = members.find((member) => member.title === featuredTeamMemberTitle) ?? members[0];
+const rest = members.filter((member) => member !== lead);
+const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
 ---
 
 <section class="section section-team" id="team" aria-labelledby="teamTitle">
@@ -39,47 +40,116 @@ const orderedMembers = lead ? [lead, ...members.filter((member) => member !== le
   </SectionHead>
 
   {members.length === 0 && <p class="team-empty">Team roster unavailable.</p>}
-  <ul class:list={['team-roster', { 'is-empty': members.length === 0 }]}>
-    {
-      orderedMembers.map((member) => {
-        const isLead = member === lead;
-        const departments = member.departments.nodes;
-        const [primaryDepartment, ...otherDepartments] = departments;
-        const role = primaryDepartment?.name ?? 'Team member';
-        const bio = plainText(member.content || member.excerpt || '');
-        return (
-          <li class:list={['team-person', { 'is-lead': isLead }]}>
-            {member.featuredImage?.node && (
-              <img
-                class="team-photo"
-                src={member.featuredImage.node.sourceUrl}
-                width="200"
-                height="200"
-                loading="lazy"
-                decoding="async"
-                alt={`Portrait of ${member.title}`}
-              />
+  {
+    lead && (
+      <ul class="team-roster">
+        <li class="team-person is-lead">
+          {lead.featuredImage?.node && (
+            <img
+              class="team-photo"
+              src={lead.featuredImage.node.sourceUrl}
+              width="200"
+              height="200"
+              loading="lazy"
+              decoding="async"
+              alt={`Portrait of ${lead.title}`}
+            />
+          )}
+          <div class="team-body">
+            <h3>{lead.title}</h3>
+            <p class="team-role">{lead.departments.nodes[0]?.name ?? 'Team member'}</p>
+            {leadBio && <p class="team-bio">{leadBio}</p>}
+            {lead.departments.nodes.length > 1 && (
+              <ul class="skill-tags">
+                {lead.departments.nodes.slice(1).map((department) => (
+                  <li>{department.name}</li>
+                ))}
+              </ul>
             )}
-            <div class="team-body">
-              <h3>{member.title}</h3>
-              <p class="team-role">{role}</p>
-              {bio && <p class="team-bio">{bio}</p>}
-              {otherDepartments.length > 0 && (
-                <ul class="skill-tags">
-                  {otherDepartments.map((department) => (
-                    <li>{department.name}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </li>
-        );
-      })
-    }
-  </ul>
+          </div>
+        </li>
+      </ul>
+    )
+  }
+
+  {
+    rest.length > 0 && (
+      <div class="team-carousel" data-carousel>
+        <div class="team-carousel-head">
+          <p class="team-carousel-label" id="teamCarouselTitle">
+            The rest of the roster <span class="team-carousel-count">[{rest.length}]</span>
+          </p>
+          <div class="team-carousel-controls">
+            <p class="team-carousel-status" data-carousel-status aria-live="polite">
+              01 / {String(rest.length).padStart(2, '0')}
+            </p>
+            <button
+              class="team-carousel-btn is-prev"
+              type="button"
+              data-carousel-prev
+              aria-label="Previous team members"
+              aria-controls="teamCarouselTrack"
+            >
+              <IconArrow />
+            </button>
+            <button
+              class="team-carousel-btn"
+              type="button"
+              data-carousel-next
+              aria-label="Next team members"
+              aria-controls="teamCarouselTrack"
+            >
+              <IconArrow />
+            </button>
+          </div>
+        </div>
+        <ul
+          class="team-carousel-track"
+          id="teamCarouselTrack"
+          data-carousel-track
+          aria-labelledby="teamCarouselTitle"
+          tabindex="0"
+        >
+          {rest.map((member, index) => {
+            const departments = member.departments.nodes;
+            const [primaryDepartment, ...otherDepartments] = departments;
+            const role = primaryDepartment?.name ?? 'Team member';
+            return (
+              <li
+                class="team-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${rest.length}`}
+              >
+                {member.featuredImage?.node && (
+                  <img
+                    class="team-slide-photo"
+                    src={member.featuredImage.node.sourceUrl}
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                    alt={`Portrait of ${member.title}`}
+                  />
+                )}
+                <div class="team-slide-body">
+                  <h3>{member.title}</h3>
+                  <p class="team-role">{role}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
 
   <div class="team-foot">
     <p class="team-foot-label">Have a project in mind?</p>
     <a class="btn btn-ghost" href="#contact">Talk to the team <IconArrow /></a>
   </div>
 </section>
+
+<script>
+  import '../scripts/team-carousel';
+</script>
