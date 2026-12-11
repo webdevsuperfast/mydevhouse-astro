@@ -33,7 +33,6 @@
   text-transform: uppercase; color: var(--ink-soft);
   transition: color .2s;
 }
-.site-nav a + a { border-left: 1px solid var(--rule); }
 .site-nav a:hover, .site-nav a.is-active { color: var(--stamp); }
 .site-nav a.is-active { text-decoration: underline; text-underline-offset: 4px; }
 
