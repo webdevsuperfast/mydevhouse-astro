@@ -37,7 +37,7 @@
 .work-card[hidden] { display: none; }
 .work-card figure { display: flex; flex-direction: column; height: 100%; }
 .work-media { aspect-ratio: 1; overflow: hidden; background: var(--paper-deep); }
-.work-media img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(.15); }
+.work-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(.15); }
 .work-card figcaption {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: 8px; padding: 9px 1px 2px;
@@ -86,4 +86,3 @@ a.work-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .index-toggle svg { width: 14px; height: 14px; transition: transform .25s var(--ease); }
 .index-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .index-toggle[hidden] { display: none; }
-

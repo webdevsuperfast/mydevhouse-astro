@@ -18,7 +18,6 @@
   }
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 12px; }
-  .site-nav a + a { border-left: 0; }
   .nav-toggle { display: inline-flex; }
   .header-cta { display: none; }
 
@@ -30,11 +29,10 @@
   .service-wide { grid-template-columns: 1fr; }
   .service-wide .text-link { margin-top: 4px; }
   .team-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-carousel-track { grid-auto-columns: calc((100% - 1px) / 2); }
   .quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .quote-featured { grid-column: span 2; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-main { grid-template-columns: 1fr; align-items: start; }
-  .footer-nav { max-width: none; }
 
 }
 
@@ -53,8 +51,9 @@
   .is-featured-only .work-card figure { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
   .is-featured-only .work-media { width: 120px; height: 120px; }
   .team-roster { grid-template-columns: 1fr; }
+  .team-carousel-track { grid-auto-columns: 100%; }
+  .team-carousel-head { padding: 10px 12px; }
   .quote-grid { grid-template-columns: 1fr; }
-  .quote-featured { grid-column: auto; }
   .form-row { grid-template-columns: 1fr; }
   .example-list { grid-template-columns: 1fr; }
   .payment-track { flex-direction: column; }
