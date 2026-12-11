@@ -37,10 +37,10 @@ Endpoint: `POST https://cdn.mydevhouse.dev/graphql`. `cdn.mydevhouse.dev` is the
 | Type | Query | Count | Fields available |
 |---|---|---|---|
 | `Portfolio` | `allPortfolio(first: 100)` | 22 | `id title slug date content featuredImage departments` |
-| `TeamMember` | `teamMembers(first: 100)` | 8 | `id title slug date excerpt content featuredImage departments` |
+| `TeamMember` | `teamMembers(first: 100)` | 8 | `id title slug date excerpt content featuredImage memberInformation departments` |
 | `Testimonial` | `testimonials(first: 100)` | 7 | `id title slug date content featuredImage` |
 
-- There is **no** role, skills, position or category field on team members; role and skill tags are derived from `departments`.
+- Team members have a `memberInformation.position` field (e.g. "UI / UX Designer") used as the role line, falling back to the primary `departments` term; remaining departments become skill tags.
 - Portfolio has no excerpt or category taxonomy; departments drive the filter buttons.
 - Testimonials have no author/role/company field: `title` is the author name and `content` is the quote.
 - Department terms include `web-development`, `application-development`, `mobile-development`, `uncategorized`.
