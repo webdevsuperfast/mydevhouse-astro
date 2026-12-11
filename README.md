@@ -71,11 +71,11 @@ The brief form in `src/components/ContactForm.astro` posts directly to the Conta
 Before shipping, check the site in a browser at 1180 / 980 / 700 / 460 px: navigation toggle, portfolio filter and index toggle, form validation, and the direct Contact Form 7 submission path. A CF7 smoke test that returns `validation_failed` without sending mail:
 
 ```bash
-curl -X POST 'https://cdn.mydevhouse.dev/wp-json/contact-form-7/v1/contact-forms/15/feedback' \
+curl -X POST 'https://cdn.example.com/wp-json/contact-form-7/v1/contact-forms/${form_id}/feedback' \
   -F '_wpcf7=15' \
-  -F '_wpcf7_unit_tag=c47674a' \
+  -F '_wpcf7_unit_tag=${wpcf7_unit_tag}' \
   -F 'fname=Mark' \
-  -F 'email=hello@rotsenacob.com' \
+  -F 'email=hello@example.com' \
   -F 'service=Application Development' \
   -F 'website=not a url' \
   -F 'subject=Test' \
