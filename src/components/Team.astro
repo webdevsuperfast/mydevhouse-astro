@@ -1,32 +1,25 @@
 ---
+import { decode } from 'he';
 import type { TeamMember } from '../lib/types';
 import SectionHead from './SectionHead.astro';
 import IconArrow from './IconArrow.astro';
-import { featuredTeamMemberTitle } from '../config/site';
+import { featuredTeamMemberSlug } from '../config/site';
 
 interface Props {
   members: TeamMember[];
 }
 
 const { members } = Astro.props;
-const decodeEntities = (text: string) =>
-  text
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&hellip;/g, '…')
-    .replace(/&mdash;/g, '—')
-    .replace(/&ndash;/g, '–')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
-
 const plainText = (html: string) =>
-  decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  decode(html.replace(/<[^>]*>/g, ' '))
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-const lead = members.find((member) => member.title === featuredTeamMemberTitle) ?? members[0];
+const lead = members.find((member) => member.slug === featuredTeamMemberSlug) ?? members[0];
+if (lead && lead.slug !== featuredTeamMemberSlug) {
+  console.warn(`[team] No member with slug "${featuredTeamMemberSlug}"; featuring "${lead.title}".`);
+}
 const rest = members.filter((member) => member !== lead);
 const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
 ---
@@ -39,7 +32,11 @@ const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
     The people<br />behind the code.
   </SectionHead>
 
-  {members.length === 0 && <p class="team-empty">Team roster unavailable.</p>}
+  {members.length === 0 && (
+    <p class="team-empty">
+      Team roster unavailable. <a href="#contact">Talk to us about your project</a>.
+    </p>
+  )}
   {
     lead && (
       <ul class="team-roster">
@@ -74,21 +71,35 @@ const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
 
   {
     rest.length > 0 && (
-      <div class="team-carousel" data-carousel>
+      <div
+        class="team-carousel"
+        data-carousel
+        role="region"
+        aria-roledescription="carousel"
+        aria-labelledby="teamCarouselTitle"
+      >
         <div class="team-carousel-head">
-          <p class="team-carousel-label" id="teamCarouselTitle">
-            The rest of the roster <span class="team-carousel-count">[{rest.length}]</span>
-          </p>
+          <p class="team-carousel-label" id="teamCarouselTitle">The rest of the roster</p>
           <div class="team-carousel-controls">
             <p class="team-carousel-status" data-carousel-status aria-live="polite">
-              01 / {String(rest.length).padStart(2, '0')}
+              {rest.length} members
             </p>
+            <button
+              class="team-carousel-viewall"
+              type="button"
+              data-carousel-viewall
+              aria-expanded="false"
+              aria-controls="teamCarouselTrack"
+            >
+              View all
+            </button>
             <button
               class="team-carousel-btn is-prev"
               type="button"
               data-carousel-prev
               aria-label="Previous team members"
               aria-controls="teamCarouselTrack"
+              disabled
             >
               <IconArrow />
             </button>
@@ -114,10 +125,10 @@ const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
             const departments = member.departments.nodes;
             const [primaryDepartment, ...otherDepartments] = departments;
             const role = primaryDepartment?.name ?? 'Team member';
+            const excerpt = plainText(member.excerpt || '');
             return (
               <li
                 class="team-slide"
-                role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${rest.length}`}
               >
@@ -135,6 +146,14 @@ const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
                 <div class="team-slide-body">
                   <h3>{member.title}</h3>
                   <p class="team-role">{role}</p>
+                  {excerpt && <p class="team-excerpt">{excerpt}</p>}
+                  {otherDepartments.length > 0 && (
+                    <ul class="skill-tags">
+                      {otherDepartments.map((department) => (
+                        <li>{department.name}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             );

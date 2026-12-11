@@ -10,16 +10,6 @@ const TESTIMONIALS_QUERY = /* GraphQL */ `
         slug
         date
         content
-        featuredImage {
-          node {
-            sourceUrl
-            altText
-            mediaDetails {
-              width
-              height
-            }
-          }
-        }
       }
     }
   }

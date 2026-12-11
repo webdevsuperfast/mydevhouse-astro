@@ -22,8 +22,11 @@ export const departmentLabels: Record<string, string> = {
   'mobile-development': 'Mobile',
 };
 
-/** Team member featured above the roster; matched by WordPress title. */
-export const featuredTeamMemberTitle = 'Czar';
+/** Team member featured above the roster; matched by WordPress slug. */
+export const featuredTeamMemberSlug = 'czar';
+
+/** Testimonial featured above the wall; matched by WordPress slug. */
+export const featuredTestimonialSlug = 'tim-marrow';
 
 /**
  * Portfolio entries shown in the featured contact-sheet view.

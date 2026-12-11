@@ -1,12 +1,18 @@
 ---
 import type { Testimonial } from '../lib/types';
 import SectionHead from './SectionHead.astro';
+import { featuredTestimonialSlug } from '../config/site';
 
 interface Props {
   items: Testimonial[];
 }
 
 const { items } = Astro.props;
+const quotes = items.filter((item) => item.content?.trim());
+const featured = quotes.find((item) => item.slug === featuredTestimonialSlug) ?? quotes[0];
+const orderedQuotes = featured
+  ? [featured, ...quotes.filter((item) => item !== featured)]
+  : quotes;
 ---
 
 <section class="section section-testimonials section-ink" id="testimonials" aria-labelledby="testimonialsTitle">
@@ -17,16 +23,22 @@ const { items } = Astro.props;
     Kind words<br />from clients.
   </SectionHead>
 
-  <div class="quote-grid">
-    {
-      items.map((item, index) => (
-        <blockquote class:list={['quote', { 'quote-featured': index === 0 }]}>
-          <Fragment set:html={item.content ?? ''} />
-          <footer>
-            <strong>{item.title}</strong>
-          </footer>
-        </blockquote>
-      ))
-    }
-  </div>
+  {
+    orderedQuotes.length > 0 ? (
+      <div class="quote-grid">
+        {orderedQuotes.map((item) => (
+          <blockquote class:list={['quote', { 'quote-featured': item === featured }]}>
+            <Fragment set:html={item.content ?? ''} />
+            <footer>
+              <strong>{item.title}</strong>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    ) : (
+      <p class="quote-empty">
+        Client feedback is being updated. <a href="#contact">Start a project</a>.
+      </p>
+    )
+  }
 </section>

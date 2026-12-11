@@ -54,7 +54,7 @@ Endpoint: `POST https://cdn.mydevhouse.dev/graphql`. `cdn.mydevhouse.dev` is the
 | `src/components/` | Section and reusable Astro components (`SectionHead`, `WorkCard`, `IconArrow`, …) |
 | `src/layouts/` | `BaseLayout.astro` (head, fonts, global CSS, header/footer) |
 | `src/lib/` | GraphQL client, shared types, per-collection queries in `src/lib/queries/` |
-| `src/config/site.ts` | Site metadata, nav/footer links, department labels, featured team member and portfolio titles |
+| `src/config/site.ts` | Site metadata, nav/footer links, department labels, featured team member and testimonial slugs, featured portfolio titles |
 | `src/scripts/` | Client-side TypeScript modules |
 | `src/styles/` | Tokens, base, per-section CSS, motion, responsive overrides |
 | `public/assets/img/` | `logo.svg` (used by header/layout) plus 22 project and 9 team images retained from the pre-Astro site; WordPress now supplies portfolio/team imagery |
@@ -102,7 +102,7 @@ npm run preview            # serve the built site
 - Error handling: the GraphQL client throws and fails the build; the contact form shows CF7's status message and inline `invalid_fields` errors.
 
 **Data conventions**
-- `src/config/site.ts`: `featuredPortfolioTitles` and `featuredTeamMemberTitle` must match WordPress post titles exactly; `departmentLabels` must cover every department slug or the filter falls back to the raw slug.
+- `src/config/site.ts`: `featuredPortfolioTitles` must match WordPress post titles exactly, `featuredTeamMemberSlug` must match a team member slug and `featuredTestimonialSlug` a testimonial slug; `departmentLabels` must cover every department slug or the filter falls back to the raw slug.
 - Work filter counts/status text are computed from the rendered cards; do not hard-code counts.
 - Contact form inputs use CF7 field names (`fname`, `email`, `service`, `website`, `subject`, `message`) with matching `#error<Capitalized>` elements; keep `novalidate`, `_wpcf7`, `_wpcf7_unit_tag`, and honeypot `_gotcha`.
 

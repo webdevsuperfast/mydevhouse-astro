@@ -44,7 +44,6 @@ export interface Testimonial {
   slug: string;
   date: string;
   content: string | null;
-  featuredImage: WPImage | null;
 }
 
 export interface PortfolioQuery {
