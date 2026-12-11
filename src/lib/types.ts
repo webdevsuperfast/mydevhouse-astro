@@ -36,6 +36,7 @@ export interface TeamMember {
   content: string | null;
   featuredImage: WPImage | null;
   departments: WPTermConnection;
+  memberInformation: { position: string | null } | null;
 }
 
 export interface Testimonial {

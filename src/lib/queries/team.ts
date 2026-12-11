@@ -21,6 +21,9 @@ const TEAM_QUERY = /* GraphQL */ `
             }
           }
         }
+        memberInformation {
+          position
+        }
         departments {
           nodes {
             name

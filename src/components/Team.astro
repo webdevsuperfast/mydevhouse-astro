@@ -22,6 +22,8 @@ if (lead && lead.slug !== featuredTeamMemberSlug) {
 }
 const rest = members.filter((member) => member !== lead);
 const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
+const leadRole =
+  lead?.memberInformation?.position?.trim() || lead?.departments.nodes[0]?.name || 'Team member';
 ---
 
 <section class="section section-team" id="team" aria-labelledby="teamTitle">
@@ -54,15 +56,8 @@ const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
           )}
           <div class="team-body">
             <h3>{lead.title}</h3>
-            <p class="team-role">{lead.departments.nodes[0]?.name ?? 'Team member'}</p>
+            <p class="team-role">{leadRole}</p>
             {leadBio && <p class="team-bio">{leadBio}</p>}
-            {lead.departments.nodes.length > 1 && (
-              <ul class="skill-tags">
-                {lead.departments.nodes.slice(1).map((department) => (
-                  <li>{department.name}</li>
-                ))}
-              </ul>
-            )}
           </div>
         </li>
       </ul>
@@ -123,8 +118,9 @@ const leadBio = lead ? plainText(lead.content || lead.excerpt || '') : '';
         >
           {rest.map((member, index) => {
             const departments = member.departments.nodes;
+            const position = member.memberInformation?.position?.trim();
             const [primaryDepartment, ...otherDepartments] = departments;
-            const role = primaryDepartment?.name ?? 'Team member';
+            const role = position || primaryDepartment?.name || 'Team member';
             const excerpt = plainText(member.excerpt || '');
             return (
               <li
