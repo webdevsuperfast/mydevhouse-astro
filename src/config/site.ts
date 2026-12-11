@@ -16,11 +16,6 @@ export const navLinks = [
   { href: '#testimonials', label: 'Testimonials' },
 ] as const;
 
-export const footerLinks = [
-  ...navLinks,
-  { href: '#contact', label: 'Contact' },
-] as const;
-
 export const departmentLabels: Record<string, string> = {
   'web-development': 'Web',
   'application-development': 'App',
