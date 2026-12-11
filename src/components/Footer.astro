@@ -1,17 +1,11 @@
 ---
-import { footerLinks } from '../config/site';
-
 const isHome = Astro.url.pathname === '/';
-const href = (target: string) => (isHome ? target : `/${target}`);
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="footer-main">
     <p class="footer-mark">mydevhouse<span>.</span></p>
-    <nav class="footer-nav" aria-label="Footer navigation">
-      {footerLinks.map((link) => <a href={href(link.href)}>{link.label}</a>)}
-    </nav>
     <a class="footer-top" href={isHome ? '#home' : '#'}>
       Back to top
       <svg viewBox="0 0 20 20" aria-hidden="true"
