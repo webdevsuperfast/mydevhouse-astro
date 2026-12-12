@@ -35,6 +35,8 @@ const image = item.featuredImage?.node;
         <img
           class="case-study-media"
           src={image.sourceUrl}
+          srcset={image.srcSet ?? undefined}
+          sizes="(max-width: 760px) 100vw, 720px"
           width={image.mediaDetails?.width ?? 400}
           height={image.mediaDetails?.height ?? 400}
           loading="eager"

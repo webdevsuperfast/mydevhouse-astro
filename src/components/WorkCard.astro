@@ -22,6 +22,8 @@ const scope = departments.map((department) => department.name).join(' · ');
         item.featuredImage?.node && (
           <img
             src={item.featuredImage.node.sourceUrl}
+            srcset={item.featuredImage.node.srcSet ?? undefined}
+            sizes="(max-width: 700px) 45vw, (max-width: 1180px) 24vw, 250px"
             width="200"
             height="200"
             loading="lazy"

@@ -14,6 +14,8 @@ const PORTFOLIO_QUERY = /* GraphQL */ `
           node {
             sourceUrl
             altText
+            srcSet
+            sizes
             mediaDetails {
               width
               height

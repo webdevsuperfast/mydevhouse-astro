@@ -5,6 +5,10 @@ export const site = {
     'MyDevHouse HQ — a team of developers in the Philippines with over 10 years of experience building websites and application software.',
   url: 'https://mydevhouse.dev',
   themeColor: '#eef0ea',
+  /** Add only real, controlled contact details; empty values are omitted from schema. */
+  email: '',
+  telephone: '',
+  socialLinks: [] as string[],
 };
 
 export const navLinks = [
