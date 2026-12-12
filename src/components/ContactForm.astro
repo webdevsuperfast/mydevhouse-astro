@@ -1,8 +1,17 @@
 ---
-// Match the Contact Form 7 form wired to the project brief.
+import { site } from '../config/site';
+
+// Match the Contact Form 7 form wired to the project brief. Option values must stay
+// within CF7 form 15's defined list (server rejects undefined values); package
+// alignment is carried by the visible labels until the CF7 definition is updated.
+// Website is optional here; CF7 form 15 must also drop `required` on the website
+// field or the server rejects empty submissions (probed 2026-12-12).
 const formId = '15';
 const unitTag = 'c47674a';
 const endpoint = `https://cdn.mydevhouse.dev/wp-json/contact-form-7/v1/contact-forms/${formId}/feedback`;
+// PUBLIC_ prefix exposes the key to the client; site keys are public by design.
+// Empty/unset: no widget rendered and contact-form.ts skips the token check.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <form
@@ -37,15 +46,15 @@ const endpoint = `https://cdn.mydevhouse.dev/wp-json/contact-form-7/v1/contact-f
       <label for="fieldService">Service you&rsquo;re interested in?</label>
       <select id="fieldService" name="service" required>
         <option value="">Choose a service</option>
-        <option value="Application Development">Application Development</option>
+        <option value="Web Development">Web Development (information website or online store)</option>
+        <option value="Application Development">Application Development (custom web app or desktop system)</option>
         <option value="Mobile Development">Mobile Development</option>
-        <option value="Web Development">Web Development</option>
       </select>
       <small class="field-error" id="errorService" aria-live="polite"></small>
     </div>
     <div class="field">
-      <label for="fieldWebsite">Website</label>
-      <input id="fieldWebsite" name="website" type="url" placeholder="https://" required />
+      <label for="fieldWebsite">Website (if any)</label>
+      <input id="fieldWebsite" name="website" type="url" placeholder="https://" />
       <small class="field-error" id="errorWebsite" aria-live="polite"></small>
     </div>
   </div>
@@ -62,13 +71,25 @@ const endpoint = `https://cdn.mydevhouse.dev/wp-json/contact-form-7/v1/contact-f
     <small class="field-error" id="errorMessage" aria-live="polite"></small>
   </div>
 
+  {
+    turnstileSiteKey && (
+      <>
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} />
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+      </>
+    )
+  }
+
   <button class="btn btn-stamp form-submit" type="submit">
     Send project details
     <svg viewBox="0 0 20 20" aria-hidden="true"
       ><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg
     >
   </button>
-  <p class="form-note">Submissions go directly to the MyDevHouse team through Contact Form 7.</p>
+  <p class="form-note">
+    Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a> — submissions go directly to the
+    MyDevHouse team.
+  </p>
   <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
 </form>
 

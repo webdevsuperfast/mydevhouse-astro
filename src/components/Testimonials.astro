@@ -8,7 +8,12 @@ interface Props {
 }
 
 const { items } = Astro.props;
-const quotes = items.filter((item) => item.content?.trim());
+// Curated: quotes that call the studio a freelancer or name Upwork contradict the team positioning.
+const contradictsPositioning = /\b(freelancer|upwork)\b/i;
+const quotes = items.filter((item) => {
+  const content = item.content?.trim();
+  return Boolean(content) && !contradictsPositioning.test((content ?? '').replace(/<[^>]*>/g, ' '));
+});
 const featured = quotes.find((item) => item.slug === featuredTestimonialSlug) ?? quotes[0];
 const orderedQuotes = featured
   ? [featured, ...quotes.filter((item) => item !== featured)]

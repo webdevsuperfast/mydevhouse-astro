@@ -12,7 +12,6 @@ const { item, featured, href } = Astro.props;
 const departments = item.departments.nodes;
 const categories = departments.map((department) => department.slug);
 const kind = departments[0] ? (departmentLabels[departments[0].slug] ?? departments[0].name) : 'Studio';
-const scope = departments.map((department) => department.name).join(' · ');
 ---
 
 <li class:list={['work-card', { 'is-featured': featured }]} data-category={categories.join(' ') || 'uncategorized'}>
@@ -36,7 +35,6 @@ const scope = departments.map((department) => department.name).join(' · ');
     <figcaption>
       {href ? <a class="work-name" href={href}>{item.title}</a> : <span class="work-name">{item.title}</span>}
       <span class="work-kind">{kind}</span>
-      {featured && scope && <span class="work-scope">{scope}</span>}
     </figcaption>
   </figure>
 </li>

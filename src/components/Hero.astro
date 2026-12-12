@@ -1,13 +1,6 @@
 ---
-import type { TeamMember } from '../lib/types';
 import IconArrow from './IconArrow.astro';
-
-interface Props {
-  team: TeamMember[];
-  projectCount: number;
-}
-
-const { team, projectCount } = Astro.props;
+import { studioStats } from '../config/site';
 ---
 
 <section class="hero" id="home" aria-labelledby="heroTitle">
@@ -35,8 +28,8 @@ const { team, projectCount } = Astro.props;
       <div class="record-head"><span>Record</span><span>HQ / PH</span></div>
       <dl class="record-stats">
         <div><dt>Years of experience</dt><dd>10+</dd></div>
-        <div><dt>Selected projects</dt><dd>{projectCount}</dd></div>
-        <div><dt>Dedicated specialists</dt><dd>{team.length}</dd></div>
+        <div><dt>Selected projects</dt><dd>{studioStats.projects}</dd></div>
+        <div><dt>Dedicated specialists</dt><dd>{studioStats.specialists}</dd></div>
         <div><dt>Steps from idea to launch</dt><dd>5</dd></div>
       </dl>
       <div class="record-stamp" aria-hidden="true">

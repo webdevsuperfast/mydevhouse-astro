@@ -1,3 +1,5 @@
+import { site } from '../config/site';
+
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 type CF7Response = {
@@ -5,6 +7,12 @@ type CF7Response = {
   message?: string;
   invalid_fields?: { field?: string; message?: string }[];
 };
+
+declare global {
+  interface Window {
+    turnstile?: { reset: () => Promise<void> | void };
+  }
+}
 
 const form = document.getElementById('projectForm') as HTMLFormElement | null;
 const statusEl = document.getElementById('formStatus');
@@ -16,7 +24,16 @@ if (form && statusEl) {
     service: (value) => (value ? '' : 'Choose a service.'),
     subject: (value) => (value.trim() ? '' : 'Add a subject.'),
     message: (value) => (value.trim().length >= 10 ? '' : 'Tell us a little more (at least 10 characters).'),
-    website: (value) => (value.trim() ? '' : 'Enter your website.'),
+    website: (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) return '';
+      try {
+        const url = new URL(trimmed);
+        return url.protocol === 'http:' || url.protocol === 'https:' ? '' : 'Enter a valid website URL, or leave it blank.';
+      } catch {
+        return 'Enter a valid website URL, or leave it blank.';
+      }
+    },
   };
   const fields = Object.keys(rules).map((name) => form.elements.namedItem(name) as Field);
   const submit = form.querySelector<HTMLButtonElement>('.form-submit');
@@ -55,7 +72,17 @@ if (form && statusEl) {
       return;
     }
 
+    const widget = form.querySelector('.cf-turnstile');
+    const turnstileToken =
+      (form.elements.namedItem('cf-turnstile-response') as HTMLInputElement | null)?.value ?? '';
+    if (widget && !turnstileToken) {
+      const message = "Verification hasn't finished yet. Please complete the check above, then send again.";
+      statusEl.textContent = site.email ? `${message} Prefer email? ${site.email}` : message;
+      return;
+    }
+
     const data = new FormData(form);
+    if (turnstileToken) data.append('_wpcf7_turnstile_response', turnstileToken);
     const honeypot = data.get('_gotcha');
     if (typeof honeypot === 'string' && honeypot.trim()) {
       statusEl.textContent = 'Thanks — your project details were sent. We reply with a quotation in 2–3 days.';
@@ -86,9 +113,16 @@ if (form && statusEl) {
         field.removeAttribute('aria-invalid');
       });
     } catch (error) {
-      statusEl.textContent = error instanceof Error ? error.message : 'The message could not be sent. Please try again.';
+      const message = error instanceof Error ? error.message : 'The message could not be sent. Please try again.';
+      statusEl.textContent = site.email ? `${message} Prefer email? ${site.email}` : message;
     } finally {
       submit?.removeAttribute('disabled');
+      try {
+        const result = window.turnstile?.reset() as Promise<void> | undefined;
+        result?.catch(() => {});
+      } catch {
+        // Widget script not loaded; nothing to reset.
+      }
     }
   });
 }

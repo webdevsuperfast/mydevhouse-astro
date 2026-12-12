@@ -1,10 +1,12 @@
 ---
 import ContactForm from './ContactForm.astro';
+import { site } from '../config/site';
 
-const facts = [
+const facts: { term: string; detail: string; href?: string }[] = [
   { term: 'Based in', detail: 'The Philippines' },
   { term: 'Response time', detail: 'Quotation in 2–3 days' },
   { term: 'Engagement', detail: 'Weekly progress reports' },
+  ...(site.email ? [{ term: 'Email', detail: site.email, href: `mailto:${site.email}` }] : []),
 ];
 ---
 
@@ -21,7 +23,7 @@ const facts = [
           facts.map((fact) => (
             <div>
               <dt>{fact.term}</dt>
-              <dd>{fact.detail}</dd>
+              <dd>{fact.href ? <a href={fact.href}>{fact.detail}</a> : fact.detail}</dd>
             </div>
           ))
         }

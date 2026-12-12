@@ -6,7 +6,7 @@ export const site = {
   url: 'https://mydevhouse.dev',
   themeColor: '#eef0ea',
   /** Add only real, controlled contact details; empty values are omitted from schema. */
-  email: '',
+  email: 'info@mydevhouse.dev',
   telephone: '',
   socialLinks: [] as string[],
 };
@@ -25,6 +25,9 @@ export const departmentLabels: Record<string, string> = {
   'application-development': 'App',
   'mobile-development': 'Mobile',
 };
+
+/** Confirmed studio figures for the hero record. Pinned (not CMS lengths) so feed drift cannot rewrite them. */
+export const studioStats = { specialists: 9, projects: 22 };
 
 /** Team member featured above the roster; matched by WordPress slug. */
 export const featuredTeamMemberSlug = 'czar';

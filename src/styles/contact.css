@@ -75,4 +75,5 @@
 }
 .form-status:empty { display: none; }
 .form-submit[disabled] { opacity: .6; cursor: wait; transform: none; }
+.cf-turnstile { min-height: 65px; }
 
